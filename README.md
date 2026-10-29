@@ -18,28 +18,30 @@ A Visual Studio Code extension to connect to Siemens TIA Portal and interact wit
 
 ## Chat Examples
 
-
 ```
 Do the following steps:
-- Connect to tia portal and open project from 'D:/Temp/TestProject1.als20'
-- Export all blocks from plc software 'PC-System_1/Software PLC_1' to 'workspacefolder/Export'
-- Export all types from plc software 'PC-System_1/Software PLC_1' to 'workspacefolder/Export'
+- Connect to tia portal
+- export plc program
+- ... modify files ...
+- Give me preview which modified files would be imported to plc program
+- Import plc program changes
 - Close the project
 - Disconnect from tia portal
 ```
 
 ```
 Do the following steps:
-- Connect to tia portal and open project from 'D:/Temp/TestProject1.als20'
-- Give me the structure of the project as markdown with the exact words
+- Connect to tia portal
+- Give me the structure of the project and save output to project-structure.txt
+- Give me the software structure and save output to software-structure.txt
 - Close the project
 - Disconnect from tia portal
 ```
 
 ```
 Do the following steps:
-- Connect to tia portal and open project from 'D:/Temp/TestProject1.als20'
-- Compile plc software 'PLC_1'
+- Connect to tia portal
+- Compile plc software
 - Close the project
 - Disconnect from tia portal
 ```
@@ -68,12 +70,12 @@ Do the following steps:
 
 The extension only writes project-scoped files in the first workspace folder. User-level files (for example the VS Code user `mcp.json` or `claude_desktop_config.json`) are never touched.
 
-| Client | File in the workspace folder | Format and key |
-|---|---|---|
-| GitHub Copilot | `.vscode\mcp.json` | JSON, `servers` |
-| Anthropic Claude (Claude Code) | `.mcp.json` | JSON, `mcpServers` |
-| Cursor | `.cursor\mcp.json` | JSON, `mcpServers` |
-| OpenAI Codex | `.codex\config.toml` | TOML, `[mcp_servers.vscode-tiaportal-mcp]` |
+| Client                         | File in the workspace folder | Format and key                             |
+| ------------------------------ | ---------------------------- | ------------------------------------------ |
+| GitHub Copilot                 | `.vscode\mcp.json`           | JSON, `servers`                            |
+| Anthropic Claude (Claude Code) | `.mcp.json`                  | JSON, `mcpServers`                         |
+| Cursor                         | `.cursor\mcp.json`           | JSON, `mcpServers`                         |
+| OpenAI Codex                   | `.codex\config.toml`         | TOML, `[mcp_servers.vscode-tiaportal-mcp]` |
 
 These are the clients that run in VS Code or a VS Code fork, where this extension can be installed: GitHub Copilot, the Claude Code extension, Cursor and the Codex IDE extension. Cursor installs extensions from Open VSX, so this extension has to be installed there from the `.vsix` file unless it is published on Open VSX.
 

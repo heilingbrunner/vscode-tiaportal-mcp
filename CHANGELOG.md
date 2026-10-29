@@ -1,5 +1,9 @@
 # Change Log
 
+## [0.0.20] - 2026-10-29
+
+- Update of [tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) to the latest version
+
 ## [0.0.19] - 2026-10-20
 
 - `Add` and `Remove MCP Server Configuration` ask which clients to use, with one checkbox each: `GitHub Copilot` (`.vscode/mcp.json`), `Anthropic Claude` (`.mcp.json`), `Cursor` (`.cursor/mcp.json`) and `OpenAI Codex` (`.codex/config.toml`); only project-scoped files in the workspace folder are used, and only for clients that run in VS Code or a VS Code fork
