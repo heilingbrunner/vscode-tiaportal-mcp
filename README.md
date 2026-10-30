@@ -24,6 +24,8 @@ Do the following steps:
 - export plc program
 - ... modify files ...
 - Give me preview which modified files would be imported to plc program
+- Get project tree and save output to project-tree.txt
+- Get software tree and save output to software-tree.txt
 - Import plc program changes
 - Close the project
 - Disconnect from tia portal
@@ -130,6 +132,52 @@ Notes on single clients:
 #### Remove server
 
 - Run the command `TIA Portal: Remove MCP Server Configuration` and tick the clients (checkboxes) to remove the mcp server entry from their config files. The files of clients that are not ticked are not touched.
+
+### `tia.json`: the export formats of TIA Portal
+
+TIA Portal exports each kind of object in the format set under **Options > Settings > Version control interface >
+Export formats**: SIMATIC SD documents (`.s7dcl`, `.s7res`), SimaticML (`.xml`) or a source file. Openness cannot
+read that setting (the settings tree it offers has no export formats), so the server keeps the formats in a plain,
+visible file at the root of the export folder:
+
+```
+<exportPath>/tia.json
+```
+
+It is one file for all PLCs below `<exportPath>`, because the setting is global. It is meant to be kept and committed
+together with the export, so everyone who works with the folder uses the same formats.
+
+**You normally do not write it.** The first time a tool needs it and it does not exist, the server creates it with the
+defaults TIA Portal offers for a new workspace:
+
+
+```json
+{
+  "version control interface": {
+    "code blocks-LAD": "SIMATIC SD(.s7dcl, .s7res)",
+    "code blocks-FBD": "SIMATIC SD(.s7dcl, .s7res)",
+    "code blocks-SCL": "SIMATIC SD(.s7dcl, .s7res)",
+    "code blocks-STL": ".awl",
+    "data blocks": "SIMATIC SD(.s7dcl, .s7res)",
+    "safety data blocks (F-DBs)": "SIMATIC SD(.s7dcl, .s7res)",
+    "PLC data types": "SIMATIC SD(.s7dcl, .s7res)",
+    "F-compliant PLC data types (UDT)": "SIMATIC SD(.s7dcl, .s7res)"
+  }
+}
+```
+
+Available file formats per object type; the first one listed is the default of a new file:
+
+| Key                                | Available formats                                     |
+| ---------------------------------- | ----------------------------------------------------- |
+| `code blocks-LAD`                  | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
+| `code blocks-FBD`                  | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
+| `code blocks-SCL`                  | `SIMATIC SD(.s7dcl, .s7res)`, `.scl`, `.xml`          |
+| `code blocks-STL`                  | `.awl`, `.xml`                                        |
+| `data blocks`                      | `SIMATIC SD(.s7dcl, .s7res)`, `.db`, `.xml`           |
+| `safety data blocks (F-DBs)`       | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
+| `PLC data types`                   | `SIMATIC SD(.s7dcl, .s7res)`, `.udt`, `.xml`          |
+| `F-compliant PLC data types (UDT)` | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
 
 ## License
 

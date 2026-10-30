@@ -1,5 +1,9 @@
 # Change Log
 
+## [0.0.21] - 2026-10-30
+
+- Update of [tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) to this commit [heilingbrunner/tiaportal-mcp@6b5c1a3](https://github.com/heilingbrunner/tiaportal-mcp/commit/6b5c1a3332682a6a40bdedebd5f8977eae877ca2)
+
 ## [0.0.20] - 2026-10-29
 
 - Update of [tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) to the latest version
