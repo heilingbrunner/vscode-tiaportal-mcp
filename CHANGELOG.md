@@ -1,8 +1,9 @@
 # Change Log
 
-## [Unreleased]
+## [0.0.22] - 2026-11-01
 
 - `Add MCP Server Configuration`: `${workspaceFolder}` in `--export-path` is only kept for GitHub Copilot, which is the only client that expands it; for Anthropic Claude, Cursor and OpenAI Codex it is replaced by the absolute workspace folder. Relative and absolute paths are still written as entered
+- Update of [tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) to this commit [heilingbrunner/tiaportal-mcp@72d2ade](https://github.com/heilingbrunner/tiaportal-mcp/commit/72d2adeea46c9d1e3366415edbe3a85ed946e01f)
 
 ## [0.0.21] - 2026-10-30
 

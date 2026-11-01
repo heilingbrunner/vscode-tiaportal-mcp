@@ -16,7 +16,11 @@ A Visual Studio Code extension to connect to Siemens TIA Portal and interact wit
 - __Visual Studio Code__ installed
 - __GitHub Copilot__ in Visual Studio Code installed and configured (check: `Chat > Mcp: Enabled`)
 
-## Chat Examples
+## Chat
+
+The chat allows you to interact with TIA Portal using natural language commands. You can instruct it to perform tasks such as connecting to a project, exporting PLC programs, modifying files, and importing changes back into TIA Portal. The chat works in conjunction with the `tia` porcelain commands for streamlined workflows.
+
+## Chat Examples using natural language
 
 ```
 Do the following steps:
@@ -47,6 +51,61 @@ Do the following steps:
 - Close the project
 - Disconnect from tia portal
 ```
+
+## `tia` porcelain commands: connect, pull and push
+
+Short tools for the chat that work like the git commands they are named after. They sit on top of the tools above:
+`connect` attaches to TIA Portal and opens the project, `pull` brings TIA Portal into the export folder, `push`
+brings the changed files of that folder into TIA Portal.
+Type the command in the chat, e.g. `tia pull blocks ".+HMI"`, or pick the tool or the prompt of the same name.
+
+| You say                      | Tool                 | Same as                                                  |
+| ---------------------------- | -------------------- | -------------------------------------------------------- |
+| `tia connect`                | `TiaConnect`         | `OpenTiaProject`                                         |
+| `tia pull`                   | `TiaPull`            | `ExportPlcProgram`                                       |
+| `tia pull blocks [rx]`       | `TiaPullBlocks`      | `ExportBlocks`, optionally by regex                      |
+| `tia pull types [rx]`        | `TiaPullTypes`       | `ExportTypes`, optionally by regex                       |
+| `tia pull tagtables [rx]`    | `TiaPullTagTables`   | `ExportTagTables`, optionally by regex                   |
+| `tia pull block <path>`      | `TiaPullBlock`       | `ExportBlock`, exactly one block by its full path        |
+| `tia pull type <path>`       | `TiaPullType`        | `ExportType`, exactly one PLC data type by its full path |
+| `tia pull tagtable <path>`   | `TiaPullTagTable`    | `ExportTagTable`, exactly one tag table by its path      |
+| `tia pull watchtables [rx]`  | `TiaPullWatchTables` | `ExportWatchTables`, optionally by regex                 |
+| `tia pull watchtable <path>` | `TiaPullWatchTable`  | `ExportWatchTable`, exactly one watch table by its path  |
+| `tia pull forcetable <path>` | `TiaPullForceTable`  | `ExportForceTable`, the force table of the PLC           |
+| `tia push`                   | `TiaPush`            | `ImportPlcProgramChanges` with `dryRun=false`            |
+| `tia push preview`           | `TiaPushPreview`     | `ImportPlcProgramChanges` with `dryRun=true`             |
+
+- `TiaConnect` connects to the running TIA Portal (or starts one), opens the `.apXX` project or `.alsXX` session
+  and returns the PLC software paths to use as `softwarePath`. `path` takes the preset of `--project-path`; pass
+  `portalId` when several instances run. It closes the project that is open first, unless it is the one asked for.
+- The pull tools write the tree of `ExportPlcProgram`, each object in the format of `<exportPath>/tia.json`, so a pull
+  of blocks and a pull of the whole program land in the same folders. `TiaPullTagTables` writes one XML file per tag
+  table below `<exportPath>/<softwarePath>/PLC tags/<groups>/`, `TiaPullWatchTables` one per watch table below the watch and force tables folder; both have one format only.
+- The optional regular expression (`regexName`) selects objects by name, e.g. `.+HMI`. `TiaPullBlocks` writes no
+  types and `TiaPullTypes` no blocks.
+- The push tools are the import tools under another name and need `--allow-write`. `TiaPush` shows the same
+  confirmation dialog ("Yes, import") and `TiaPushPreview` imports nothing. They read only the files git reports as
+  changed, and not the tag or watch tables; there is no tool that imports tag tables.
+- `softwarePath` and `exportPath` take the presets from `--software-path` and `--export-path`.
+
+Prompts using the `tia` commands (see "`tia` porcelain commands" above; with the presets from the json config
+file `softwarePath` and `exportPath` can be left out):
+
+- 'tia connect'
+- 'tia pull'
+- 'tia pull blocks'
+- 'tia pull blocks ".+HMI_.+"'
+- 'tia pull types'
+- 'tia pull tagtables'
+- 'tia pull watchtables'
+- 'tia pull block Group1/Subgroup/FB_Motor'
+- 'tia pull type Group1/Udt_Drive'
+- 'tia pull tagtable TagGroup1/Table1'
+- 'tia pull watchtable WatchGroup1/WatchTable_1'
+- 'tia pull forcetable ForceTable'
+- 'tia push preview'
+- 'tia push'
+- 'save project'
 
 ## MCP-Server
 
