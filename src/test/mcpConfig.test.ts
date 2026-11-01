@@ -16,7 +16,8 @@ import {
     rawEntry,
     readJsonFile,
     refreshServerCommandText,
-    removeServerEntryText
+    removeServerEntryText,
+    resolveWorkspaceVariables
 } from '../mcpConfig';
 
 const sample: TiaServerArgs = {
@@ -29,6 +30,29 @@ const sample: TiaServerArgs = {
 };
 
 const entry: Entry = { type: 'stdio', command: 'a.exe', args: ['--x'], env: {} };
+
+describe('resolveWorkspaceVariables', () => {
+    const ws = 'E:\\ws';
+
+    it('replaces ${workspaceFolder} and ${workspaceRoot} in the export path', () => {
+        assert.strictEqual(resolveWorkspaceVariables(sample, ws).exportPath, 'E:\\ws\\Sources');
+        const root = resolveWorkspaceVariables({ ...sample, exportPath: '${workspaceRoot}/Out' }, ws);
+        assert.strictEqual(root.exportPath, 'E:\\ws/Out');
+    });
+
+    it('leaves relative and absolute paths unchanged', () => {
+        for (const exportPath of ['Sources', '.\\Sources', '..\\Export', 'out/export', 'D:\\Absolute\\Export']) {
+            assert.strictEqual(resolveWorkspaceVariables({ ...sample, exportPath }, ws).exportPath, exportPath);
+        }
+    });
+
+    it('does not mutate its input', () => {
+        const input = { ...sample };
+        const result = resolveWorkspaceVariables(input, ws);
+        assert.strictEqual(input.exportPath, '${workspaceFolder}\\Sources');
+        assert.notStrictEqual(result, input);
+    });
+});
 
 describe('buildArgs', () => {
     it('builds all args with --allow-write after --preserve-path', () => {

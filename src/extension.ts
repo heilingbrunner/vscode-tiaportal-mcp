@@ -7,7 +7,8 @@ import {
     TiaServerArgs,
     buildArgs,
     parseArgs,
-    readTextFile
+    readTextFile,
+    resolveWorkspaceVariables
 } from './mcpConfig';
 import { promptTiaServerArgs } from './prompts';
 import { ALL_TARGETS, CLAUDE_TARGET, COPILOT_TARGET, McpTarget } from './targets';
@@ -203,7 +204,8 @@ function writeMcpConfig(target: McpTarget, serverPath: string, args: TiaServerAr
     // Read right before writing: the file may have been edited while the prompts were open.
     // Edits the text in place, so comments and formatting in the file survive.
     const text = readTextFile(configPath);
-    const newText = inFile(configPath, () => target.upsert(text, serverPath, buildArgs(args)));
+    const targetArgs = target.expandsWorkspaceVariables ? args : resolveWorkspaceVariables(args, workspaceFolder);
+    const newText = inFile(configPath, () => target.upsert(text, serverPath, buildArgs(targetArgs)));
 
     fs.mkdirSync(path.dirname(configPath), { recursive: true });
     fs.writeFileSync(configPath, newText, 'utf8');

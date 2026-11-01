@@ -30,6 +30,8 @@ export interface McpTarget {
     label: string;
     /** Config file location relative to the workspace folder, for display. */
     relativePath: string[];
+    /** Whether the client expands `${workspaceFolder}` in the arguments; if not, the extension writes real paths. */
+    expandsWorkspaceVariables: boolean;
     /** Absolute path of the config file for a workspace folder. */
     configPath(workspaceFolder: string): string;
     /** Whether the file already has our server entry. Throws if the file is invalid. */
@@ -50,6 +52,7 @@ interface JsonTargetOptions {
     relativePath: string[];
     key: ServersKey;
     format: EntryFormat;
+    expandsWorkspaceVariables?: boolean;
 }
 
 function jsonTarget(o: JsonTargetOptions): McpTarget {
@@ -57,6 +60,7 @@ function jsonTarget(o: JsonTargetOptions): McpTarget {
         id: o.id,
         label: o.label,
         relativePath: o.relativePath,
+        expandsWorkspaceVariables: o.expandsWorkspaceVariables ?? false,
         configPath: ws => path.join(ws, ...o.relativePath),
         hasEntry: text => rawEntry(parseConfigText(text), SERVER_NAME, o.key) !== undefined,
         existingArgs: text => {
@@ -84,7 +88,8 @@ const COPILOT_TARGET = jsonTarget({
     label: 'GitHub Copilot',
     relativePath: ['.vscode', 'mcp.json'],
     key: 'servers',
-    format: STDIO_FORMAT
+    format: STDIO_FORMAT,
+    expandsWorkspaceVariables: true
 });
 
 const CLAUDE_TARGET = jsonTarget({
@@ -107,6 +112,7 @@ const CODEX_TARGET: McpTarget = {
     id: 'codex',
     label: 'OpenAI Codex',
     relativePath: ['.codex', 'config.toml'],
+    expandsWorkspaceVariables: false,
     configPath: ws => path.join(ws, '.codex', 'config.toml'),
     hasEntry: text => tomlRawEntry(parseTomlText(text), SERVER_NAME) !== undefined,
     existingArgs: text => {

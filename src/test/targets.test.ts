@@ -35,6 +35,15 @@ describe('ALL_TARGETS', () => {
     });
 });
 
+describe('expandsWorkspaceVariables', () => {
+    it('is true only for GitHub Copilot', () => {
+        assert.deepStrictEqual(
+            ALL_TARGETS.filter(t => t.expandsWorkspaceVariables).map(t => t.id),
+            ['copilot']
+        );
+    });
+});
+
 describe('every target', () => {
     for (const target of ALL_TARGETS) {
         describe(target.label, () => {

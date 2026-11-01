@@ -35,6 +35,17 @@ const FLAG_OPTIONS: { [option: string]: FlagKey } = {
     '--allow-write': 'allowWrite'
 };
 
+/**
+ * Replaces VS Code's `${workspaceFolder}` / `${workspaceRoot}` in the export path with the real folder.
+ * Only GitHub Copilot expands these variables, every other client would pass them to the server literally.
+ */
+export function resolveWorkspaceVariables(a: TiaServerArgs, workspaceFolder: string): TiaServerArgs {
+    return {
+        ...a,
+        exportPath: a.exportPath.replace(/\$\{workspace(?:Folder|Root)\}/g, () => workspaceFolder)
+    };
+}
+
 export function buildArgs(a: TiaServerArgs): string[] {
     return [
         '--tia-major-version', a.tiaMajorVersion,

@@ -83,7 +83,8 @@ These are the clients that run in VS Code or a VS Code fork, where this extensio
 
 Notes on single clients:
 
-- The export path is written exactly as you enter it, relative paths stay relative and `${workspaceFolder}` is not replaced. Not every client expands `${workspaceFolder}` (GitHub Copilot and Cursor do), so for Claude and Codex enter a relative path such as `Project` if the placeholder does not work there.
+- Only GitHub Copilot expands `${workspaceFolder}`. For GitHub Copilot the export path is written exactly as you enter it. For Anthropic Claude, Cursor and OpenAI Codex `${workspaceFolder}` is replaced by the absolute path of the workspace folder, because these clients pass it to the server unchanged. Relative and absolute paths are written as entered for all clients; prefer an absolute path, since a relative one depends on the working directory the client starts the server in.
+- When you run the command again, the arguments of the first existing entry are offered as defaults. If that is a non-Copilot file, the export path is already absolute.
 - Claude Code asks for approval the first time it sees a project-scoped server. Codex only loads `.codex\config.toml` for trusted projects.
 
 #### Add server
@@ -95,7 +96,7 @@ Notes on single clients:
    1. TIA Portal major version (`--tia-major-version`)
    2. Project or session file (`--project-path`)
    3. PLC software path (`--software-path`), e.g. `PC-System_1/Software PLC_1`
-   4. Export path (`--export-path`), default `${workspaceFolder}\Project`
+   4. Export path (`--export-path`), default `${workspaceFolder}\Project` (kept for GitHub Copilot, resolved to the absolute folder for the other clients)
    5. Preserve path structure (`--preserve-path`)
    6. Allow write access to the project (`--allow-write`), default `No`. The flag is only written if you answer `Yes`.
 - Check the written file (GitHub Copilot example below). Other servers and settings in the file are kept.
@@ -120,7 +121,7 @@ Notes on single clients:
         }
     }
     ```
-    The Anthropic Claude and Cursor entries look the same under `"mcpServers"` (Cursor has no `"type"` field).
+    The Anthropic Claude and Cursor entries look the same under `"mcpServers"` (Cursor has no `"type"` field), but with an absolute `--export-path` such as `"E:\\Work\\MyWorkspace\\Project"`.
 - Comments and trailing commas in the JSON files, and comments in `config.toml`, are allowed and are kept when the entry is added, updated or removed. If a file is not valid JSON or TOML the command stops with an error instead of overwriting it.
 
 #### Use the server

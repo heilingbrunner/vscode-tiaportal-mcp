@@ -71,7 +71,7 @@ export async function promptTiaServerArgs(defaults: Partial<TiaServerArgs>): Pro
 
     const exportPath = await vscode.window.showInputBox({
         title: 'Export path (4/6)',
-        prompt: 'Folder for exported sources',
+        prompt: 'Folder for exported sources. ${workspaceFolder} is kept for GitHub Copilot and replaced by the real folder for other clients.',
         value: defaults.exportPath ?? DEFAULT_EXPORT_PATH,
         validateInput: nonEmpty,
         ignoreFocusOut: true
