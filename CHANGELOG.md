@@ -1,5 +1,9 @@
 # Change Log
 
+## [Unreleased]
+
+- `Add MCP Server Configuration`: arguments that the existing config entry does not have yet are filled in from the `args` section (`project`, `software-path`, `export-path`) of `<export path>/tia.json`, if that file exists. The file is looked up in the export path of the existing entry, otherwise in the default export path. Values of the existing entry win; everything is still shown as the default answer of the questions, so you can change it
+
 ## [0.0.22] - 2026-11-01
 
 - `Add MCP Server Configuration`: `${workspaceFolder}` in `--export-path` is only kept for GitHub Copilot, which is the only client that expands it; for Anthropic Claude, Cursor and OpenAI Codex it is replaced by the absolute workspace folder. Relative and absolute paths are still written as entered

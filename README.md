@@ -151,7 +151,8 @@ Notes on single clients:
 - After installation restart VS Code.
 - Run the command `TIA Portal: Add MCP Server Configuration` and tick the clients (checkboxes) you want to configure, then press `Enter`. The questions are asked once and the files of all ticked clients are written.
 - Before the list is shown, the extension looks at the config files of all clients. Clients that already contain the server entry are ticked and marked `(already configured)` (in `Remove` as well), and the arguments of the first entry found are the default answers of the questions, even if you tick a different client. A file that cannot be parsed is ignored at this point and reported when you select its client.
-- Answer the prompts (press `Esc` to cancel, nothing is written then). Values from an existing entry are offered as defaults:
+- Arguments the existing entry does not have are taken from the `args` section (`project`, `software-path`, `export-path`) of `<export path>/tia.json`, if that file exists (`tia init` of the server writes it). It is looked up in the export path of the existing entry, otherwise in `${workspaceFolder}\Project`. A value of the existing entry always wins, and a file that is missing or invalid is ignored.
+- Answer the prompts (press `Esc` to cancel, nothing is written then). Values from an existing entry, or else from `tia.json`, are offered as defaults:
    1. TIA Portal major version (`--tia-major-version`)
    2. Project or session file (`--project-path`)
    3. PLC software path (`--software-path`), e.g. `PC-System_1/Software PLC_1`

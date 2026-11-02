@@ -10,8 +10,9 @@ import {
     readTextFile,
     resolveWorkspaceVariables
 } from './mcpConfig';
-import { promptTiaServerArgs } from './prompts';
+import { DEFAULT_EXPORT_PATH, promptTiaServerArgs } from './prompts';
 import { ALL_TARGETS, CLAUDE_TARGET, COPILOT_TARGET, McpTarget } from './targets';
+import { readTiaJsonArgs } from './tiaJson';
 
 // Export for use in other modules
 export { addMcpConfigCopilot, addMcpConfigClaude, addMcpConfigFor, removeMcpConfig };
@@ -235,7 +236,11 @@ async function addMcpConfigFor(targets: McpTarget[], serverPath: string, default
     });
     const prefill = existing.find(args => args !== undefined) ?? defaultArgs;
 
-    const prompted = await promptTiaServerArgs(parseArgs(prefill ?? []));
+    // What the config does not have yet comes from the `args` of <exportPath>/tia.json, if that file exists.
+    const known = parseArgs(prefill ?? []);
+    const fromTiaJson = readTiaJsonArgs(known.exportPath ?? DEFAULT_EXPORT_PATH, workspaceFolder);
+
+    const prompted = await promptTiaServerArgs({ ...fromTiaJson, ...known });
     if (!prompted) {
         return false;
     }
