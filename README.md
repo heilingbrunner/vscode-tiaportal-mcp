@@ -103,6 +103,7 @@ file `softwarePath` and `exportPath` can be left out):
 - 'tia pull tagtable TagGroup1/Table1'
 - 'tia pull watchtable WatchGroup1/WatchTable_1'
 - 'tia pull forcetable ForceTable'
+- 'tia pull hardware'
 - 'tia push preview'
 - 'tia push'
 - 'save project'
@@ -157,9 +158,9 @@ Notes on single clients:
    2. Project or session file (`--project-path`)
    3. PLC software path (`--software-path`), e.g. `PC-System_1/Software PLC_1`
    4. Export path (`--export-path`), default `${workspaceFolder}\Project` (kept for GitHub Copilot, resolved to the absolute folder for the other clients)
-   5. Preserve path structure (`--preserve-path`)
+   5. Keep structure (`--keep-structure`)
    6. Allow write access to the project (`--allow-write`), default `No`. The flag is only written if you answer `Yes`.
-- Check the written file (GitHub Copilot example below). Other servers and settings in the file are kept.
+- Check the written file (GitHub Copilot example below, which can use `${workspaceFolder}` as entered). Other servers and settings in the file are kept.
    - `<user>`: Your Windows username
    - `<version>`: The version of the extension you have installed.
     ```json
@@ -173,7 +174,7 @@ Notes on single clients:
                     "--project-path", "D:\\Siemens\\Projects\\MyProject\\MyProject.ap21",
                     "--software-path", "PC-System_1/Software PLC_1",
                     "--export-path", "${workspaceFolder}\\Project",
-                    "--preserve-path",
+                    "--keep-structure",
                     "--allow-write"
                 ],
                 "env": {}
@@ -214,16 +215,20 @@ defaults TIA Portal offers for a new workspace:
 
 ```json
 {
-  "version control interface": {
-    "code blocks-LAD": "SIMATIC SD(.s7dcl, .s7res)",
-    "code blocks-FBD": "SIMATIC SD(.s7dcl, .s7res)",
-    "code blocks-SCL": "SIMATIC SD(.s7dcl, .s7res)",
-    "code blocks-STL": ".awl",
-    "data blocks": "SIMATIC SD(.s7dcl, .s7res)",
-    "safety data blocks (F-DBs)": "SIMATIC SD(.s7dcl, .s7res)",
-    "PLC data types": "SIMATIC SD(.s7dcl, .s7res)",
-    "F-compliant PLC data types (UDT)": "SIMATIC SD(.s7dcl, .s7res)"
+    "version-control-interface": {
+    "code-blocks-LAD": "SIMATIC SD(.s7dcl, .s7res)",
+    "code-blocks-LAD-STL": ".xml",
+    "code-blocks-FBD": "SIMATIC SD(.s7dcl, .s7res)",
+    "code-blocks-GRAPH": ".xml",
+    "code-blocks-SCL": "SIMATIC SD(.s7dcl, .s7res)",
+    "code-blocks-STL": ".awl",
+    "data-blocks": "SIMATIC SD(.s7dcl, .s7res)",
+    "safety-data-blocks-F-DBs": "SIMATIC SD(.s7dcl, .s7res)",
+    "PLC-data-types": "SIMATIC SD(.s7dcl, .s7res)",
+    "F-compliant-PLC-data-types-UDT": "SIMATIC SD(.s7dcl, .s7res)",
+    "technology-objects": ".xml"
   }
+
 }
 ```
 
@@ -231,14 +236,17 @@ Available file formats per object type; the first one listed is the default of a
 
 | Key                                | Available formats                                     |
 | ---------------------------------- | ----------------------------------------------------- |
-| `code blocks-LAD`                  | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
-| `code blocks-FBD`                  | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
-| `code blocks-SCL`                  | `SIMATIC SD(.s7dcl, .s7res)`, `.scl`, `.xml`          |
-| `code blocks-STL`                  | `.awl`, `.xml`                                        |
-| `data blocks`                      | `SIMATIC SD(.s7dcl, .s7res)`, `.db`, `.xml`           |
-| `safety data blocks (F-DBs)`       | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
-| `PLC data types`                   | `SIMATIC SD(.s7dcl, .s7res)`, `.udt`, `.xml`          |
-| `F-compliant PLC data types (UDT)` | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
+| `code-blocks-LAD`                  | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
+| `code-blocks-LAD-STL`              | `.xml`                                                |
+| `code-blocks-FBD`                  | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
+| `code-blocks-GRAPH`                | `.xml`                                                |
+| `code-blocks-SCL`                  | `SIMATIC SD(.s7dcl, .s7res)`, `.scl`, `.xml`          |
+| `code-blocks-STL`                  | `.awl`, `.xml`                                        |
+| `data-blocks`                      | `SIMATIC SD(.s7dcl, .s7res)`, `.db`, `.xml`           |
+| `safety-data-blocks-F-DBs`         | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
+| `PLC-data-types`                   | `SIMATIC SD(.s7dcl, .s7res)`, `.udt`, `.xml`          |
+| `F-compliant-PLC-data-types-UDT`   | `SIMATIC SD(.s7dcl, .s7res)`, `.xml`                  |
+| `technology-objects`               | `.xml`                                                |
 
 ## License
 

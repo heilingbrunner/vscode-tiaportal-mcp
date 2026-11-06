@@ -1,5 +1,10 @@
 # Change Log
 
+## [0.0.23] - 2026-11-06
+
+- Update of [tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) to v0.4.0
+- better reporting, better exports
+
 ## [0.0.22] - 2026-11-01
 
 - `Add MCP Server Configuration`: arguments that the existing config entry does not have yet are filled in from the `args` section (`project`, `software-path`, `export-path`) of `<export path>/tia.json`, if that file exists. The file is looked up in the export path of the existing entry, otherwise in the default export path. Values of the existing entry win; everything is still shown as the default answer of the questions, so you can change it
