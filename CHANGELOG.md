@@ -1,5 +1,9 @@
 # Change Log
 
+## [0.0.24] - 2026-11-16
+
+- Update of [tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) to v0.5.0
+
 ## [0.0.23] - 2026-11-06
 
 - Update of [tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) to v0.4.0
