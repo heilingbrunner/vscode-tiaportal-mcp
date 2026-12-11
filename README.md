@@ -138,12 +138,13 @@ The extension only writes project-scoped files in the first workspace folder. Us
 | Anthropic Claude (Claude Code) | `.mcp.json`                  | JSON, `mcpServers`                         |
 | Cursor                         | `.cursor\mcp.json`           | JSON, `mcpServers`                         |
 | OpenAI Codex                   | `.codex\config.toml`         | TOML, `[mcp_servers.vscode-tiaportal-mcp]` |
+| xAI Grok                       | `.grok\config.toml`          | TOML, `[mcp_servers.vscode-tiaportal-mcp]` |
 
-These are the clients that run in VS Code or a VS Code fork, where this extension can be installed: GitHub Copilot, the Claude Code extension, Cursor and the Codex IDE extension. Cursor installs extensions from Open VSX, so this extension has to be installed there from the `.vsix` file unless it is published on Open VSX.
+These are GitHub Copilot, the Claude Code extension, Cursor, the Codex IDE extension and the xAI Grok CLI (which reads the file when started in the workspace folder). Cursor installs extensions from Open VSX, so this extension has to be installed there from the `.vsix` file unless it is published on Open VSX.
 
 Notes on single clients:
 
-- Only GitHub Copilot expands `${workspaceFolder}`. For GitHub Copilot the export path is written exactly as you enter it. For Anthropic Claude, Cursor and OpenAI Codex `${workspaceFolder}` is replaced by the absolute path of the workspace folder, because these clients pass it to the server unchanged. Relative and absolute paths are written as entered for all clients; prefer an absolute path, since a relative one depends on the working directory the client starts the server in.
+- Only GitHub Copilot expands `${workspaceFolder}`. For GitHub Copilot the export path is written exactly as you enter it. For Anthropic Claude, Cursor, OpenAI Codex and xAI Grok `${workspaceFolder}` is replaced by the absolute path of the workspace folder, because these clients pass it to the server unchanged. Relative and absolute paths are written as entered for all clients; prefer an absolute path, since a relative one depends on the working directory the client starts the server in.
 - When you run the command again, the arguments of the first existing entry are offered as defaults. If that is a non-Copilot file, the export path is already absolute.
 - Claude Code asks for approval the first time it sees a project-scoped server. Codex only loads `.codex\config.toml` for trusted projects.
 

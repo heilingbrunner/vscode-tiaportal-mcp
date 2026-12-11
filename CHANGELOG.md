@@ -1,5 +1,9 @@
 # Change Log
 
+## [Unreleased]
+
+- New client `xAI Grok` (`.grok/config.toml`) in `Add` and `Remove MCP Server Configuration`
+
 ## [0.0.24] - 2026-11-16
 
 - Update of [tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) to v0.5.0

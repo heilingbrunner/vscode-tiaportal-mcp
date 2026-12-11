@@ -12,9 +12,11 @@ function byId(id: string): McpTarget {
     return target;
 }
 
+const isToml = (id: string): boolean => id === 'codex' || id === 'grok';
+
 describe('ALL_TARGETS', () => {
     it('lists every supported client once with a project-scoped path', () => {
-        assert.deepStrictEqual(ALL_TARGETS.map(t => t.id), ['copilot', 'claude', 'cursor', 'codex']);
+        assert.deepStrictEqual(ALL_TARGETS.map(t => t.id), ['copilot', 'claude', 'cursor', 'codex', 'grok']);
         assert.strictEqual(new Set(ALL_TARGETS.map(t => t.label)).size, ALL_TARGETS.length);
         for (const target of ALL_TARGETS) {
             assert.ok(!path.isAbsolute(target.relativePath[0]), `${target.id} must be relative to the workspace`);
@@ -27,7 +29,8 @@ describe('ALL_TARGETS', () => {
             copilot: path.join(ws, '.vscode', 'mcp.json'),
             claude: path.join(ws, '.mcp.json'),
             cursor: path.join(ws, '.cursor', 'mcp.json'),
-            codex: path.join(ws, '.codex', 'config.toml')
+            codex: path.join(ws, '.codex', 'config.toml'),
+            grok: path.join(ws, '.grok', 'config.toml')
         };
         for (const target of ALL_TARGETS) {
             assert.strictEqual(target.configPath(ws), expected[target.id], target.id);
@@ -91,7 +94,7 @@ describe('every target', () => {
             });
 
             it('counts an entry without usable arguments as configured', () => {
-                const broken = target.id === 'codex'
+                const broken = isToml(target.id)
                     ? `[mcp_servers.${SERVER_NAME}]\ncommand = "x"\nargs = "oops"\n`
                     : JSON.stringify(JSON.parse(target.upsert(undefined, COMMAND, ARGS)), (k, v) =>
                         k === 'args' ? 'oops' : k === 'command' && Array.isArray(v) ? 'oops' : v);
@@ -100,7 +103,7 @@ describe('every target', () => {
             });
 
             it('rejects an invalid file without producing new text', () => {
-                const broken = target.id === 'codex' ? '[broken' : '{ broken';
+                const broken = isToml(target.id) ? '[broken' : '{ broken';
                 assert.throws(() => target.upsert(broken, COMMAND, ARGS), /Cannot parse/);
                 assert.throws(() => target.existingArgs(broken), /Cannot parse/);
                 assert.throws(() => target.remove(broken), /Cannot parse/);
@@ -110,7 +113,7 @@ describe('every target', () => {
 });
 
 describe('JSON targets keep the rest of the file', () => {
-    const jsonTargets = ALL_TARGETS.filter(t => t.id !== 'codex');
+    const jsonTargets = ALL_TARGETS.filter(t => !isToml(t.id));
 
     for (const target of jsonTargets) {
         it(`${target.label}: comments and unrelated settings survive add, refresh and remove`, () => {
@@ -149,6 +152,15 @@ describe('entry shapes', () => {
         assert.ok(text.includes(`[mcp_servers.${SERVER_NAME}]`));
         assert.ok(!text.includes('env'));
         assert.deepStrictEqual(byId('codex').existingArgs(text), ARGS);
+    });
+
+    it('xAI Grok: same [mcp_servers.<name>] table in .grok/config.toml, absolute paths only', () => {
+        const grok = byId('grok');
+        const text = grok.upsert(undefined, COMMAND, ARGS);
+        assert.ok(text.includes(`[mcp_servers.${SERVER_NAME}]`));
+        assert.deepStrictEqual(grok.existingArgs(text), ARGS);
+        assert.strictEqual(grok.expandsWorkspaceVariables, false);
+        assert.strictEqual(grok.hasEntry(grok.remove(text)), false);
     });
 
     it('keeps user fields of an existing entry', () => {

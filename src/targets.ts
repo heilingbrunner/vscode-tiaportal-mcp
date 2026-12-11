@@ -76,8 +76,8 @@ function jsonTarget(o: JsonTargetOptions): McpTarget {
     };
 }
 
-/** `[mcp_servers.<name>]` with `command`, `args` and an optional `env` table. */
-const CODEX_ENTRY = {
+/** Codex and Grok: `[mcp_servers.<name>]` with `command`, `args` and an optional `env` table. */
+const TOML_ENTRY = {
     build: (command: string, args: string[], previous: Entry | undefined): Entry => ({ ...previous, command, args }),
     argsOf: (entry: Entry): string[] | undefined =>
         Array.isArray(entry.args) && entry.args.every(a => typeof a === 'string') ? (entry.args as string[]) : undefined
@@ -108,24 +108,36 @@ const CURSOR_TARGET = jsonTarget({
     format: PLAIN_FORMAT
 });
 
-const CODEX_TARGET: McpTarget = {
-    id: 'codex',
-    label: 'OpenAI Codex',
-    relativePath: ['.codex', 'config.toml'],
-    expandsWorkspaceVariables: false,
-    configPath: ws => path.join(ws, '.codex', 'config.toml'),
-    hasEntry: text => tomlRawEntry(parseTomlText(text), SERVER_NAME) !== undefined,
-    existingArgs: text => {
-        const entry = tomlRawEntry(parseTomlText(text), SERVER_NAME);
-        return entry && CODEX_ENTRY.argsOf(entry);
-    },
-    upsert: (text, command, args) => {
-        const previous = tomlRawEntry(parseTomlText(text), SERVER_NAME);
-        return applyServerEntryToml(text, SERVER_NAME, CODEX_ENTRY.build(command, args, previous));
-    },
-    refresh: (text, command) => refreshServerCommandToml(text, SERVER_NAME, command),
-    remove: text => removeServerEntryToml(text, SERVER_NAME)
-};
+interface TomlTargetOptions {
+    id: string;
+    label: string;
+    relativePath: string[];
+}
+
+function tomlTarget(o: TomlTargetOptions): McpTarget {
+    return {
+        id: o.id,
+        label: o.label,
+        relativePath: o.relativePath,
+        expandsWorkspaceVariables: false,
+        configPath: ws => path.join(ws, ...o.relativePath),
+        hasEntry: text => tomlRawEntry(parseTomlText(text), SERVER_NAME) !== undefined,
+        existingArgs: text => {
+            const entry = tomlRawEntry(parseTomlText(text), SERVER_NAME);
+            return entry && TOML_ENTRY.argsOf(entry);
+        },
+        upsert: (text, command, args) => {
+            const previous = tomlRawEntry(parseTomlText(text), SERVER_NAME);
+            return applyServerEntryToml(text, SERVER_NAME, TOML_ENTRY.build(command, args, previous));
+        },
+        refresh: (text, command) => refreshServerCommandToml(text, SERVER_NAME, command),
+        remove: text => removeServerEntryToml(text, SERVER_NAME)
+    };
+}
+
+const CODEX_TARGET = tomlTarget({ id: 'codex', label: 'OpenAI Codex', relativePath: ['.codex', 'config.toml'] });
+
+const GROK_TARGET = tomlTarget({ id: 'grok', label: 'xAI Grok', relativePath: ['.grok', 'config.toml'] });
 
 export { COPILOT_TARGET, CLAUDE_TARGET };
 
@@ -134,5 +146,6 @@ export const ALL_TARGETS: McpTarget[] = [
     COPILOT_TARGET,
     CLAUDE_TARGET,
     CURSOR_TARGET,
-    CODEX_TARGET
+    CODEX_TARGET,
+    GROK_TARGET
 ];
